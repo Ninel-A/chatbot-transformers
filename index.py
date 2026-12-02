@@ -5,7 +5,7 @@ import faiss
 from sentence_transformers import SentenceTransformer
 
 DATA = Path(__file__).resolve().parent / "data"
-MODELO = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+MODELO = "intfloat/multilingual-e5-small"
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
 
     modelo = SentenceTransformer(MODELO)
     vectores = modelo.encode(
-        [fragmento["text"] for fragmento in fragmentos],
+        [f"passage: {fragmento['text']}" for fragmento in fragmentos],
         normalize_embeddings=True,
         show_progress_bar=True,
     ).astype("float32")
