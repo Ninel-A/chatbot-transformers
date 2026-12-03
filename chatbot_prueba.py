@@ -1,5 +1,6 @@
 import os
-os.environ["HF_HOME"] = "E:\\huggingface_cache"  # ignore this line in your local environment
+# Set the Hugging Face cache directory
+# os.environ["HF_HOME"] = "E:\\huggingface_cache"  # ignore this line in your local environment
 import pickle
 import faiss
 import torch
