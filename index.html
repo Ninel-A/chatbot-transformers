@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot de cultura Cochabamba</title>
+</head>
+<body style="max-width: 700px; margin: 2em auto; padding: 0 1em; font-family: sans-serif;">
+
+<h1>Chatbot de cultura e historia de Cochabamba</h1>
+
+<form id="form">
+  <input id="pregunta" size="50" placeholder="Escribe tu pregunta" autofocus>
+  <button id="enviar">Enviar</button>
+</form>
+
+<hr>
+<div id="chat"></div>
+
+<script>
+const form = document.getElementById("form");
+const pregunta = document.getElementById("pregunta");
+const enviar = document.getElementById("enviar");
+const chat = document.getElementById("chat");
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const texto = pregunta.value.trim();
+  if (!texto) return;
+
+  const bloque = document.createElement("div");
+  bloque.innerHTML = "<p><b>Tú:</b> <span class='q'></span></p><p><b>Bot:</b> <span class='a'>Buscando...</span></p>";
+  bloque.querySelector(".q").textContent = texto;
+  chat.prepend(bloque);
+  pregunta.value = "";
+  enviar.disabled = true;
+
+  try {
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pregunta: texto})
+    });
+    const d = await r.json();
+    const a = bloque.querySelector(".a");
+    a.style.whiteSpace = "pre-wrap";
+    a.textContent = d.respuesta || d.error;
+    if (d.fuentes && d.fuentes.length) {
+      const f = document.createElement("p");
+      f.innerHTML = "<small><b>Fuentes:</b> </small>";
+      f.firstChild.append(d.fuentes.join(" | "));
+      bloque.appendChild(f);
+    }
+  } catch (err) {
+    bloque.querySelector(".a").textContent = "No se pudo conectar con el servidor.";
+  }
+  bloque.appendChild(document.createElement("hr"));
+  enviar.disabled = false;
+  pregunta.focus();
+};
+</script>
+</body>
+</html>

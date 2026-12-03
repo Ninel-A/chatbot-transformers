@@ -5,3 +5,4 @@ faiss-cpu
 torch
 transformers
 rank_bm25
+flask
