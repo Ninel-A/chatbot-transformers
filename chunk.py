@@ -5,10 +5,9 @@ INPUT = "data/extracted.jsonl"
 OUTPUT = "data/chunks.jsonl"
 
 def main():
-    # 1. Splitter
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=800,  
-        chunk_overlap=150, 
+        chunk_size=700,  
+        chunk_overlap=200, 
         separators=["\n\n", "\n", "(?<=\. )", " ", ""],
         add_start_index=True
     )
